@@ -1,0 +1,35 @@
+{
+  "cookies": [
+    {
+      "name": "PHPSESSID",
+      "value": "18nfao1a8he61m5j1k56m6e5o4",
+      "domain": "icehrmpro.gamonoid.com",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "_ga",
+      "value": "GA1.2.487787151.1763917893",
+      "domain": ".gamonoid.com",
+      "path": "/",
+      "expires": 1798477893.150189,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "_gid",
+      "value": "GA1.2.790829592.1763917893",
+      "domain": ".gamonoid.com",
+      "path": "/",
+      "expires": 1764004293,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    }
+  ],
+  "origins": []
+}
