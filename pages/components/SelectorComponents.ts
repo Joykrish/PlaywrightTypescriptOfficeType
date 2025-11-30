@@ -17,7 +17,11 @@ export type Dropdown =
   | "Pay Grade"
   | "Time Zone"
   | "Country"
-  | "Province";
+  | "Province"
+  | "Owner"
+  | "Status"
+  | "Owner Can Edit"
+  | "Assignees Can Edit";
 
 /**
  * SelectorComponents

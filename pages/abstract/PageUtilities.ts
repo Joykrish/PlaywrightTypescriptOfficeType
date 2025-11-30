@@ -183,6 +183,63 @@ export class PageUtilities extends SelectorUtilities {
     await expect(locator).not.toBeVisible();
   }
 
+  async verifyColumnHeaders(columns: string) {
+    await expect(
+      this.page.getByRole("columnheader", { name: columns })
+    ).toBeVisible();
+  }
+
+  async getColumnHeadersText(expectedHeaders: string[]): Promise<string[]> {
+    const result: string[] = [];
+
+    for (const header of expectedHeaders) {
+      const locator = this.page.getByRole("columnheader", { name: header });
+      const text = await locator.textContent();
+      if (text) result.push(text.trim());
+    }
+    return result; // string[]
+  }
+
+  async getColumnHeadersTextandVerify(
+    expectedHeaders: string[]
+  ): Promise<string[]> {
+    const headerLocators = this.page.getByRole("columnheader");
+
+    // 1️⃣ Count of actual headers
+    const actualCount = await headerLocators.count();
+    const expectedCount = expectedHeaders.length;
+
+    // Assertion: Count matches
+    expect(actualCount).toBe(expectedCount);
+
+    const result: string[] = [];
+
+    // 2️⃣ Loop through expected headers & validate text
+    for (let i = 0; i < expectedHeaders.length; i++) {
+      const expected = expectedHeaders[i];
+
+      // find header by accessible name
+      const locator = this.page.getByRole("columnheader", { name: expected });
+
+      await expect(locator).toBeVisible({ timeout: 5000 });
+      expect(
+        locator,
+        `❌ Expected column header "${expected}" was not found!`
+      ).toBeDefined();
+
+      const text = await locator.textContent();
+      const cleaned = text?.trim() ?? "";
+
+      // Assertion: name matches
+      expect(cleaned).toBe(expected);
+      if (cleaned !== expected) {
+        throw new Error(
+          `❌ Header mismatch: expected "${expected}" but found "${cleaned}"`
+        );
+      }
+    }
+    return result; // final list of validated headers
+  }
   // ✅ Screenshots
   async takeScreenshot(name: string) {
     await this.page.screenshot({
@@ -226,5 +283,11 @@ export class PageUtilities extends SelectorUtilities {
     } else {
       expect(actualMessage.trim()).toContain(expectedMessage.trim());
     }
+  }
+  async enterValues(name: string, label: string) {
+    await this.page
+      .locator(".ant-form-item", { hasText: label })
+      .locator("input#name")
+      .fill(name);
   }
 }
